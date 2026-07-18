@@ -1,0 +1,44 @@
+---
+title: "App Flow"
+description: "How users move through matches, markets, mint reveal, collection, and leaderboard."
+---
+
+## Screens
+
+| Area | What it does |
+| --- | --- |
+| Matches | Shows upcoming/live fixtures and TxLINE-backed market odds. |
+| Market picker | Lets the user choose result, over/under 2.5, or both teams to score. |
+| Mint reveal | Shows the minted prediction card and rarity treatment. |
+| Collection | Shows wallet-owned predictions and match set progress. |
+| Leaderboard | Scores settled winning predictions by rarity weight. |
+
+## Prediction lifecycle
+
+```mermaid
+sequenceDiagram
+  participant User
+  participant App
+  participant Wallet
+  participant Program
+  participant Crank
+
+  User->>App: Select fixture and market
+  App->>Program: Read market account
+  User->>App: Choose outcome
+  App->>Wallet: Request signature via MWA
+  Wallet->>Program: Submit prediction transaction
+  Program-->>App: Prediction account with rarity + edition
+  Crank->>Program: Settle market after result
+  App->>Program: Read settled prediction state
+```
+
+## Market types
+
+The mobile picker tracks three market families per fixture:
+
+- Match result.
+- Over/under 2.5 goals.
+- Both teams to score.
+
+Each prediction is tied to a wallet and market, so the app can derive wallet collection state from chain reads rather than a centralized account database.

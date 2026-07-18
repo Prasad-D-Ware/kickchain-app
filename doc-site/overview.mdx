@@ -1,0 +1,48 @@
+---
+title: "Kickchain"
+description: "On-chain World Cup prediction collectibles on Solana."
+---
+
+Kickchain turns live World Cup prediction markets into collectible cards. A user picks a live TxLINE-backed market, submits the prediction on Solana, receives a rarity-tiered card, completes sets, and scores leaderboard points when the result settles correctly.
+
+## Product loop
+
+<Steps>
+  <Step title="Predict">
+    Pick a market for a World Cup fixture: match result, over/under 2.5 goals, or both teams to score.
+  </Step>
+  <Step title="Mint">
+    The prediction is recorded on-chain. Rarity and edition are determined by the program from odds-at-pick.
+  </Step>
+  <Step title="Collect">
+    The app renders the prediction as a metal collectible card and tracks set completion.
+  </Step>
+  <Step title="Win">
+    Settled winning predictions score rarity-weighted points on the leaderboard.
+  </Step>
+</Steps>
+
+## Main systems
+
+| System | Role |
+| --- | --- |
+| `app/` | Expo Router mobile app: Matches, market picker, Collection, Leaderboard |
+| `components/card/` | Card renderer, rarity theme, mint reveal, card detail |
+| `solanaLib/` | Anchor-free mobile runtime client and Mobile Wallet Adapter wallet flow |
+| `kickchain/` | Anchor program for markets, predictions, rarity, and edition state |
+| `crank/` | TxLINE ingest, market posting/settling, render-to-IPFS, Metaplex Core minting |
+
+<Info>
+Devnet program id: `BjWd1Wg2uHxSohdutYyQFZhWXZx3oZcYfyyN22DmwQLQ`
+</Info>
+
+## What is on-chain
+
+| Concept | Where it lives |
+| --- | --- |
+| Market odds and settlement state | Kickchain program `Market` account |
+| Prediction pick, odds-at-pick, rarity, edition | Kickchain program `Prediction` account |
+| Collectible NFT | Standalone Metaplex Core asset owned by the user |
+| Card image and metadata | IPFS via Pinata, referenced by the Core asset URI |
+
+The Expo runtime intentionally avoids `@coral-xyz/anchor`; it decodes program accounts manually and builds instructions from IDL discriminators because Anchor's borsh coder is not safe for the Hermes runtime used by the mobile app.
