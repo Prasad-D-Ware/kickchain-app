@@ -1,0 +1,577 @@
+{
+  "address": "BjWd1Wg2uHxSohdutYyQFZhWXZx3oZcYfyyN22DmwQLQ",
+  "metadata": {
+    "name": "kickchain",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "Created with Anchor"
+  },
+  "instructions": [
+    {
+      "name": "init_market",
+      "discriminator": [
+        33,
+        253,
+        15,
+        116,
+        89,
+        25,
+        127,
+        236
+      ],
+      "accounts": [
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "market",
+          "writable": true
+        },
+        {
+          "name": "admin",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "fixture_id",
+          "type": "u64"
+        },
+        {
+          "name": "market_type",
+          "type": "u8"
+        },
+        {
+          "name": "subject_id",
+          "type": "u64"
+        },
+        {
+          "name": "line",
+          "type": "u16"
+        },
+        {
+          "name": "kickoff_ts",
+          "type": "i64"
+        },
+        {
+          "name": "odds",
+          "type": {
+            "array": [
+              "u32",
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "initialize",
+      "discriminator": [
+        175,
+        175,
+        109,
+        31,
+        13,
+        152,
+        155,
+        237
+      ],
+      "accounts": [
+        {
+          "name": "config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "admin",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "settle_market",
+      "discriminator": [
+        193,
+        153,
+        95,
+        216,
+        166,
+        6,
+        144,
+        217
+      ],
+      "accounts": [
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "market",
+          "writable": true
+        },
+        {
+          "name": "admin",
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "_fixture_id",
+          "type": "u64"
+        },
+        {
+          "name": "_market_type",
+          "type": "u8"
+        },
+        {
+          "name": "_subject_id",
+          "type": "u64"
+        },
+        {
+          "name": "result_index",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "settle_prediction",
+      "discriminator": [
+        201,
+        129,
+        177,
+        154,
+        16,
+        155,
+        48,
+        41
+      ],
+      "accounts": [
+        {
+          "name": "market"
+        },
+        {
+          "name": "prediction",
+          "writable": true
+        },
+        {
+          "name": "caller",
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "_fixture_id",
+          "type": "u64"
+        },
+        {
+          "name": "_market_type",
+          "type": "u8"
+        },
+        {
+          "name": "_subject_id",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "submit_prediction",
+      "discriminator": [
+        193,
+        113,
+        41,
+        36,
+        160,
+        60,
+        247,
+        55
+      ],
+      "accounts": [
+        {
+          "name": "market",
+          "writable": true
+        },
+        {
+          "name": "prediction",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  101,
+                  100,
+                  105,
+                  99,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "user"
+              },
+              {
+                "kind": "account",
+                "path": "market"
+              }
+            ]
+          }
+        },
+        {
+          "name": "user",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "_fixture_id",
+          "type": "u64"
+        },
+        {
+          "name": "_market_type",
+          "type": "u8"
+        },
+        {
+          "name": "_subject_id",
+          "type": "u64"
+        },
+        {
+          "name": "pick",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "update_market_odds",
+      "discriminator": [
+        217,
+        25,
+        36,
+        45,
+        79,
+        193,
+        171,
+        87
+      ],
+      "accounts": [
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "market",
+          "writable": true
+        },
+        {
+          "name": "admin",
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "_fixture_id",
+          "type": "u64"
+        },
+        {
+          "name": "_market_type",
+          "type": "u8"
+        },
+        {
+          "name": "_subject_id",
+          "type": "u64"
+        },
+        {
+          "name": "status",
+          "type": "u8"
+        },
+        {
+          "name": "odds",
+          "type": {
+            "array": [
+              "u32",
+              3
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "Config",
+      "discriminator": [
+        155,
+        12,
+        170,
+        224,
+        30,
+        250,
+        204,
+        130
+      ]
+    },
+    {
+      "name": "Market",
+      "discriminator": [
+        219,
+        190,
+        213,
+        55,
+        0,
+        227,
+        198,
+        154
+      ]
+    },
+    {
+      "name": "Prediction",
+      "discriminator": [
+        98,
+        127,
+        141,
+        187,
+        218,
+        33,
+        8,
+        14
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "Unauthorized",
+      "msg": "Signer is not the configured admin/crank authority"
+    },
+    {
+      "code": 6001,
+      "name": "MarketNotOpen",
+      "msg": "Market is not open for predictions"
+    },
+    {
+      "code": 6002,
+      "name": "InvalidPick",
+      "msg": "Pick must be a valid selection index (0-2) with non-zero odds"
+    },
+    {
+      "code": 6003,
+      "name": "InvalidResult",
+      "msg": "Result index must be 0-2"
+    },
+    {
+      "code": 6004,
+      "name": "MarketNotFinal",
+      "msg": "Market is not final yet"
+    },
+    {
+      "code": 6005,
+      "name": "AlreadySettled",
+      "msg": "Prediction already settled"
+    },
+    {
+      "code": 6006,
+      "name": "MarketMismatch",
+      "msg": "Prediction does not belong to this market"
+    }
+  ],
+  "types": [
+    {
+      "name": "Config",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Market",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "fixture_id",
+            "type": "u64"
+          },
+          {
+            "name": "market_type",
+            "type": "u8"
+          },
+          {
+            "name": "subject_id",
+            "type": "u64"
+          },
+          {
+            "name": "line",
+            "type": "u16"
+          },
+          {
+            "name": "kickoff_ts",
+            "type": "i64"
+          },
+          {
+            "name": "status",
+            "type": "u8"
+          },
+          {
+            "name": "odds",
+            "type": {
+              "array": [
+                "u32",
+                3
+              ]
+            }
+          },
+          {
+            "name": "result",
+            "type": "u8"
+          },
+          {
+            "name": "mint_count",
+            "type": "u32"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Prediction",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "user",
+            "type": "pubkey"
+          },
+          {
+            "name": "market",
+            "type": "pubkey"
+          },
+          {
+            "name": "fixture_id",
+            "type": "u64"
+          },
+          {
+            "name": "market_type",
+            "type": "u8"
+          },
+          {
+            "name": "pick",
+            "type": "u8"
+          },
+          {
+            "name": "odds_at_pick",
+            "type": "u32"
+          },
+          {
+            "name": "rarity",
+            "type": "u8"
+          },
+          {
+            "name": "edition",
+            "type": "u32"
+          },
+          {
+            "name": "settled",
+            "type": "bool"
+          },
+          {
+            "name": "won",
+            "type": "bool"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    }
+  ]
+}
