@@ -1,0 +1,35 @@
+---
+title: "NFT Mint Pipeline"
+description: "How a prediction becomes a wallet-owned Metaplex Core collectible."
+---
+
+The crank owns the NFT pipeline. It turns a settled or newly submitted prediction into image and metadata files, uploads them to IPFS, and mints a Metaplex Core asset to the user's wallet.
+
+```mermaid
+flowchart LR
+  Prediction[Prediction account] --> Pass[Mint pass]
+  Pass --> Render[renderCard]
+  Render --> Image[PNG card image]
+  Image --> Upload[Pinata upload]
+  Pass --> Metadata[metadata JSON]
+  Metadata --> Upload
+  Upload --> URI[IPFS metadata URI]
+  URI --> Mint[Metaplex Core create]
+  Mint --> Owner[User wallet owns asset]
+  Mint --> Ledger[Mint ledger records asset id]
+```
+
+## Crank modules
+
+| File | Role |
+| --- | --- |
+| `crank/src/nft/renderCard.ts` | Renders the collectible card image. |
+| `crank/src/nft/metadata.ts` | Builds NFT metadata from prediction/card fields. |
+| `crank/src/nft/uploader.ts` | Uploads image and metadata to IPFS through Pinata. |
+| `crank/src/nft/coreMint.ts` | Uses Umi and Metaplex Core to create the asset owned by the user. |
+| `crank/src/nft/mintLedger.ts` | Tracks minted assets to avoid duplicate work. |
+| `crank/src/nft/mintPass.ts` | Coordinates the pipeline inputs. |
+
+## Ownership
+
+`coreMint.ts` creates a standalone Metaplex Core asset with the crank authority as payer/identity and the prediction owner as the asset owner. The Core mint is independent of the Anchor program; the program records prediction state, while the Core asset is the wallet-visible collectible.

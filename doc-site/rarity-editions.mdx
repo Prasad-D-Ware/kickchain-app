@@ -1,0 +1,23 @@
+---
+title: "Rarity and Editions"
+description: "Odds bands, foil treatments, and leaderboard weights."
+---
+
+Rarity is derived from odds stored as decimal odds multiplied by 1000. The app and crank mirror these bands and must stay identical.
+
+| Odds x1000 | Decimal odds | Rarity | Foil | Leaderboard weight |
+| --- | --- | --- | --- | --- |
+| `< 2000` | `< 2.00` | Common | none | 1 |
+| `2000-3499` | `2.00-3.49` | Rare | streak | 2 |
+| `3500-6999` | `3.50-6.99` | Epic | holo | 3 |
+| `>= 7000` | `>= 7.00` | Legendary | holo | 5 |
+
+## Source of truth
+
+- App rarity display: `components/card/rarity.ts`.
+- Crank rarity mirror: `crank/src/nft/rarity.ts`.
+- Program state records the rarity and edition on the prediction account.
+
+## Card treatment
+
+The `Card` component applies rarity-specific accent color, frame material, foil treatment, and points weight. Legendary cards use the gold treatment; rare and epic cards use cooler steel/blue/purple treatments.

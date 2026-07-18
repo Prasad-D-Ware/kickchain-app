@@ -1,0 +1,27 @@
+---
+title: "On-Chain Program"
+description: "Markets, predictions, rarity, editions, and settlement state."
+---
+
+The `kickchain/` workspace contains the Anchor program. It owns the canonical state for markets and predictions.
+
+## Core accounts
+
+| Account | Purpose |
+| --- | --- |
+| Market | Fixture id, market kind, odds, status, result, and authority-controlled settlement state. |
+| Prediction | User pick, odds at submission, rarity, edition, market link, owner, and settled outcome. |
+
+## Instructions
+
+The program supports the operational loop:
+
+- Initialize or update markets from the crank.
+- Submit a prediction from the user's wallet.
+- Settle markets after final results are known.
+
+The user-facing app primarily needs the submit path and account reads. Market posting and settlement are crank/admin responsibilities.
+
+## Edition and rarity
+
+Rarity and edition are assigned when the prediction is created. This makes the card's collectible traits part of program state instead of UI-only decoration.

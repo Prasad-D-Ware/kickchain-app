@@ -1,0 +1,32 @@
+---
+title: "Anchor-Free Client"
+description: "Why the mobile runtime avoids Anchor and how it talks to the program."
+---
+
+The Expo app does not use `@coral-xyz/anchor` at runtime. The client layer in `solanaLib/` is intentionally small and Hermes-safe.
+
+## Responsibilities
+
+| File | Responsibility |
+| --- | --- |
+| `solanaLib/reader.ts` | Reads program accounts and decodes byte layouts with `DataView`. |
+| `solanaLib/predictionTx.ts` | Builds the prediction instruction manually from IDL discriminator data. |
+| `solanaLib/walletAdapter.ts` | Connects and signs transactions through Mobile Wallet Adapter. |
+| `solanaLib/connection.ts` | Provides RPC connection setup. |
+
+## Why manual decoding
+
+Anchor's borsh coder can crash under Hermes in this app. To keep the mobile runtime stable, the app decodes known account layouts directly and only constructs the instruction data needed by the consumer flow.
+
+## Transaction path
+
+```mermaid
+flowchart TD
+  ReadMarket[Read Market PDA] --> BuildIx[Build submit_prediction instruction]
+  BuildIx --> Sign[Mobile Wallet Adapter signs]
+  Sign --> Send[Send Solana transaction]
+  Send --> ReadPrediction[Read Prediction PDA]
+  ReadPrediction --> Reveal[Render card reveal]
+```
+
+The crank can use separate Node-side clients for operational jobs, but the app runtime boundary stays anchor-free.

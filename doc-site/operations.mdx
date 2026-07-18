@@ -1,0 +1,42 @@
+---
+title: "Operations and Local Development"
+description: "How to run the app and operate the crank without leaking secrets."
+---
+
+## App
+
+```bash
+bun install
+npx expo prebuild
+npx expo run:android
+```
+
+The app needs a wallet app that supports Mobile Wallet Adapter. Expo Go is not enough for the full wallet-signing flow.
+
+## Crank
+
+The crank lives under `crank/` and is a Node/tsx workspace. It handles:
+
+- TxLINE fixture and odds normalization.
+- Market posting and settlement transactions.
+- NFT image rendering.
+- Pinata/IPFS upload.
+- Metaplex Core minting.
+
+Use the scripts in `crank/scripts/` for devnet jobs such as seeding markets, posting World Cup matches, settling markets, and minting cards.
+
+## Secrets
+
+Never commit secrets. `PINATA_JWT`, wallet key material, and local Solana config belong in gitignored files such as `crank/.env` or `~/.config/solana`.
+
+## Validation
+
+Useful checks:
+
+```bash
+npm run lint
+npx vitest run
+cd crank && npx vitest run
+```
+
+Run targeted checks for the area you changed. For rarity logic, keep the app and crank tests passing together because the rarity tables are intentionally mirrored.

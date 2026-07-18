@@ -1,0 +1,29 @@
+---
+title: "Architecture"
+description: "How the app, program, crank, TxLINE feed, IPFS, and Metaplex Core fit together."
+---
+
+```mermaid
+flowchart LR
+  TxLINE[TxODDS TxLINE] --> Crank[crank Node/tsx]
+  Crank -->|post markets / settle| Program[Kickchain program]
+  App[Expo Router app] -->|read accounts| RPC[Solana RPC]
+  App -->|submit prediction| Program
+  Program -->|Market + Prediction PDAs| RPC
+  Crank -->|render card image| Render[Card renderer]
+  Render --> IPFS[Pinata / IPFS]
+  IPFS --> Core[Metaplex Core asset URI]
+  Crank -->|mint asset to owner| Core
+  App -->|display collection| Cards[Card UI]
+```
+
+## Boundaries
+
+- The app is a consumer mobile surface. It reads live chain state, connects a wallet with Mobile Wallet Adapter, builds a `submit_prediction` transaction, and displays cards.
+- The Anchor program is the source of market, prediction, rarity, edition, and settlement state.
+- The crank is trusted operational infrastructure for ingesting TxLINE markets, posting/settling on-chain markets, rendering NFT art, uploading metadata, and minting Metaplex Core assets.
+- IPFS stores the generated image and JSON metadata. The Metaplex Core asset points at that metadata and is owned by the user's wallet.
+
+## Runtime constraint
+
+Anchor is allowed in the program workspace and legacy/admin Node tooling, but not in the Expo runtime. The mobile app uses `@solana/web3.js`, manual `DataView` decoding, and hand-built instruction data derived from IDL discriminators.

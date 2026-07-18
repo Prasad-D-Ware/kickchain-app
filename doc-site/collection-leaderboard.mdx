@@ -1,0 +1,27 @@
+---
+title: "Collection and Leaderboard"
+description: "How Kickchain turns predictions into sets and scores."
+---
+
+## Collection
+
+The collection view is derived from wallet-linked prediction state. It displays the user's minted prediction cards and groups them into set progress for the World Cup album.
+
+Set progress is product-level structure layered over on-chain prediction records:
+
+- A prediction account proves the user made a pick on a market.
+- The card UI renders the prediction as a collectible.
+- Collection sets group those cards by fixture and market coverage.
+
+## Leaderboard
+
+The leaderboard scans settled predictions and counts winners. Winning cards score by rarity weight:
+
+| Rarity | Weight |
+| --- | --- |
+| Common | 1 |
+| Rare | 2 |
+| Epic | 3 |
+| Legendary | 5 |
+
+This means a long-odds correct call is worth more than a common favorite, matching the collectible rarity logic.
