@@ -1,0 +1,29 @@
+{
+  "byRarity": {
+    "common": [
+      "heroes/common-1.png",
+      "heroes/common-2.png",
+      "heroes/common-3.png",
+      "heroes/common-4.png"
+    ],
+    "rare": [
+      "heroes/rare-1.png",
+      "heroes/rare-2.png",
+      "heroes/rare-3.png",
+      "heroes/rare-4.png"
+    ],
+    "epic": [
+      "heroes/epic-1.png",
+      "heroes/epic-2.png",
+      "heroes/epic-3.png",
+      "heroes/epic-4.png"
+    ],
+    "legendary": [
+      "heroes/legendary-1.png",
+      "heroes/legendary-2.png",
+      "heroes/legendary-3.png",
+      "heroes/legendary-4.png"
+    ]
+  },
+  "overrides": {}
+}
