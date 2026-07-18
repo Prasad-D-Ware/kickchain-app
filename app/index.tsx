@@ -1,3 +1,4 @@
+import { Redirect } from "expo-router";
 import { LinearGradient } from "expo-linear-gradient";
 import { useEffect, useState } from "react";
 import {
@@ -55,6 +56,14 @@ function useReduceMotionPreference() {
 }
 
 export default function Index() {
+  if (Platform.OS !== "web") {
+    return <Redirect href="/(tabs)/matches" />;
+  }
+
+  return <LandingPage />;
+}
+
+function LandingPage() {
   const reduceMotion = useReduceMotionPreference();
 
   return (
